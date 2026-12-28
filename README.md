@@ -1,6 +1,6 @@
 # CoffeeTime - Backend API
 
-Backend REST API untuk aplikasi e-commerce pemesanan kopi CoffeeTime. Stack yang dipakai: Node.js, Express, TypeScript, Prisma ORM v7, dan PostgreSQL (arsitektur berlapis / SOLID).
+Backend REST API untuk aplikasi e-commerce biji kopi mentah asli Nusantara (CoffeeTime). Stack yang dipakai: Node.js, Express, TypeScript, Prisma ORM v7, dan PostgreSQL (arsitektur berlapis / SOLID).
 
 ## Menjalankan di Lokal
 
@@ -50,7 +50,7 @@ Authorization: Bearer <JWT_TOKEN>
 - `POST /api/auth/reset-password` - Reset password (`email`, `token`, `newPassword`, min. 6 karakter). Token cuma bisa dipakai sekali.
 
 ### Products (`/api/products`)
-- `GET /api/products` - Ambil katalog produk aktif (Publik).
+- `GET /api/products` - Ambil katalog produk biji kopi aktif (Publik).
 - `GET /api/products/:id` - Detail satu produk (Publik).
 - `GET /api/products/admin/all` - Semua produk termasuk yang diarsipkan (Admin).
 - `POST /api/products` - Tambah produk baru (Admin).
@@ -58,18 +58,18 @@ Authorization: Bearer <JWT_TOKEN>
 - `PATCH /api/products/:id/archive` - Arsipkan produk / soft delete (Admin).
 
 ### Orders (`/api/orders`)
-- `POST /api/orders` - Checkout pesanan dan potong stok otomatis (Customer).
+- `POST /api/orders` - Checkout pesanan biji kopi dan potong stok otomatis (Customer).
   ```json
   {
     "shippingAddress": "Jl. Margonda Raya No. 100, Depok",
-    "notes": "Less sugar",
+    "notes": "Packing rapat dan lapisi bubble wrap tebal",
     "paymentMethod": "GATEWAY",
     "items": [
       { "productId": "uuid-produk", "quantity": 2 }
     ]
   }
   ```
-  Nilai `paymentMethod`: `"GATEWAY"` atau `"MANUAL_TRANSFER"`.
+  Nilai `paymentMethod`: `"GATEWAY"` atau `"MANUAL_TRANSFER"`. Nilai `quantity` mengikuti satuan kemasan produk di katalog.
 - `GET /api/orders/my` - Riwayat pesanan milik customer yang login (Customer).
 - `GET /api/orders` - Semua pesanan masuk (Admin).
 - `GET /api/orders/:id` - Detail pesanan beserta pembayaran, kurir, dan riwayat status (Auth).
