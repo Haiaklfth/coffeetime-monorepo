@@ -1,13 +1,18 @@
 import type { OrderStatus, PaymentMethod } from '../../generated/prisma/client';
+import type { ShippingOptionCode } from './order.constants';
 
 export interface CreateOrderItemInput {
   productId: string;
+  variantId: string;
   quantity: number;
 }
 
 export interface CreateOrderDTO {
   userId: string;
+  recipientName?: string;
+  recipientPhone?: string;
   shippingAddress: string;
+  shippingOptionCode: ShippingOptionCode;
   notes?: string;
   paymentMethod: PaymentMethod;
   items: CreateOrderItemInput[];

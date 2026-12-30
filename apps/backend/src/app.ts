@@ -7,6 +7,7 @@ import productRoutes from './modules/products/product.routes';
 import orderRoutes from './modules/orders/order.routes';
 import paymentRoutes from './modules/payments/payment.routes';
 import paymentProofRoutes from './modules/payments/payment-proof.routes';
+import adminRoutes from './modules/admin/admin.routes';
 
 const app: Application = express();
 
@@ -27,6 +28,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api', paymentProofRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(errorHandler);
 

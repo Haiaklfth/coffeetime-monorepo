@@ -1,23 +1,67 @@
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
 import type { AuthRequest } from '../../core/middlewares/auth.middleware';
 import { OrderService } from './order.service';
 import { AppError } from '../../core/errors/AppError';
+import { isValidShippingOptionCode, SHIPPING_OPTIONS_LIST } from './order.constants';
 
 export class OrderController {
   constructor(private readonly orderService: OrderService) {}
 
+  getShippingOptions = async (_req: Request, res: Response): Promise<void> => {
+    res.status(200).json({ success: true, data: SHIPPING_OPTIONS_LIST });
+  };
+
   checkout = async (req: AuthRequest, res: Response): Promise<void> => {
-    const { shippingAddress, notes, paymentMethod, items } = req.body ?? {};
-    if (!shippingAddress || !paymentMethod || !items) {
-      throw new AppError('Alamat pengiriman, metode pembayaran, dan item pesanan wajib diisi', 400);
+    const {
+      recipientName,
+      recipientPhone,
+      shippingAddress,
+      shippingOptionCode,
+      notes,
+      paymentMethod,
+      items,
+    } = req.body ?? {};
+    if (!shippingAddress || !paymentMethod || !items || !shippingOptionCode) {
+      throw new AppError(
+        'Alamat pengiriman, pilihan kurir, metode pembayaran, dan item pesanan wajib diisi',
+        400,
+      );
     }
-    if (typeof shippingAddress !== 'string' || !shippingAddress.trim()) throw new AppError('Alamat pengiriman tidak valid', 400);
-    if (!['GATEWAY', 'MANUAL_TRANSFER'].includes(paymentMethod)) throw new AppError('Metode pembayaran tidak valid', 400);
-    if (!Array.isArray(items) || items.some((item: any) => !item || typeof item.productId !== 'string' || !Number.isInteger(item.quantity) || item.quantity <= 0)) throw new AppError('Item pesanan atau jumlah tidak valid', 400);
+    if (typeof shippingAddress !== 'string' || !shippingAddress.trim()) {
+      throw new AppError('Alamat pengiriman tidak valid', 400);
+    }
+    if (!isValidShippingOptionCode(shippingOptionCode)) {
+      throw new AppError('Pilihan kurir pengiriman tidak valid', 400);
+    }
+    if (recipientName !== undefined && typeof recipientName !== 'string') {
+      throw new AppError('Nama penerima tidak valid', 400);
+    }
+    if (recipientPhone !== undefined && typeof recipientPhone !== 'string') {
+      throw new AppError('Nomor telepon penerima tidak valid', 400);
+    }
+    if (!['GATEWAY', 'MANUAL_TRANSFER'].includes(paymentMethod)) {
+      throw new AppError('Metode pembayaran tidak valid', 400);
+    }
+    if (
+      !Array.isArray(items) ||
+      items.some(
+        (item: any) =>
+          !item ||
+          typeof item.productId !== 'string' ||
+          typeof item.variantId !== 'string' ||
+          !Number.isInteger(item.quantity) ||
+          item.quantity <= 0,
+      )
+    ) {
+      throw new AppError('Item pesanan, varian gramasi, atau jumlah tidak valid', 400);
+    }
 
     const order = await this.orderService.checkout({
       userId: req.user!.userId,
-      shippingAddress,
+      recipientName: recipientName?.trim() || undefined,
+      recipientPhone: recipientPhone?.trim() || undefined,
+      shippingAddress: shippingAddress.trim(),
+      shippingOptionCode,
       notes,
       paymentMethod,
       items,

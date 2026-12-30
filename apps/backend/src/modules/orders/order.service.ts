@@ -1,3 +1,4 @@
+import { isValidShippingOptionCode } from './order.constants';
 import type { OrderStatus, Role } from '../../generated/prisma/client';
 import type { AssignShipmentDTO, CreateOrderDTO, IOrderRepository } from './order.interface';
 import { AppError } from '../../core/errors/AppError';
@@ -9,7 +10,21 @@ export class OrderService {
     if (!dto.items || dto.items.length === 0) {
       throw new AppError('Keranjang pesanan tidak boleh kosong', 400);
     }
-    if (!['GATEWAY', 'MANUAL_TRANSFER'].includes(dto.paymentMethod) || dto.items.some((item) => !isUuid(item.productId) || !Number.isInteger(item.quantity) || item.quantity <= 0)) throw new AppError('Metode pembayaran atau item pesanan tidak valid', 400);
+    if (!isValidShippingOptionCode(dto.shippingOptionCode)) {
+      throw new AppError('Pilihan kurir pengiriman tidak valid', 400);
+    }
+    if (
+      !['GATEWAY', 'MANUAL_TRANSFER'].includes(dto.paymentMethod) ||
+      dto.items.some(
+        (item) =>
+          !isUuid(item.productId) ||
+          !isUuid(item.variantId) ||
+          !Number.isInteger(item.quantity) ||
+          item.quantity <= 0,
+      )
+    ) {
+      throw new AppError('Metode pembayaran, varian gramasi, atau item pesanan tidak valid', 400);
+    }
     return this.orderRepository.createOrderWithTransaction(dto);
   }
 

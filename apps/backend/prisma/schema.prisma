@@ -48,6 +48,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   orders    Order[]
+  reviews   ProductReview[]
 }
 
 model Product {
@@ -63,6 +64,41 @@ model Product {
   updatedAt   DateTime    @updatedAt
 
   orderItems  OrderItem[]
+  variants    ProductVariant[]
+  reviews     ProductReview[]
+}
+
+model ProductVariant {
+  id         String      @id @default(uuid())
+  productId  String
+  weightGram Int
+  price      Int
+  stock      Int         @default(0)
+  isActive   Boolean     @default(true)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@unique([productId, weightGram])
+}
+
+model ProductReview {
+  id        String   @id @default(uuid())
+  productId String
+  userId    String
+  orderId   String
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, userId])
 }
 
 model Order {
@@ -70,6 +106,11 @@ model Order {
   orderNumber     String               @unique
   userId          String
   totalAmount     Int
+  shippingCost    Int                  @default(0)
+  shippingCourier String?
+  shippingService String?
+  recipientName   String?
+  recipientPhone  String?
   shippingAddress String
   notes           String?
   status          OrderStatus          @default(PENDING_PAYMENT)
@@ -81,18 +122,22 @@ model Order {
   payment         Payment?
   shipment        Shipment?
   statusHistories OrderStatusHistory[]
+  reviews         ProductReview[]
 }
 
 model OrderItem {
-  id        String  @id @default(uuid())
-  orderId   String
-  productId String
-  quantity  Int
-  unitPrice Int
-  subtotal  Int
+  id         String          @id @default(uuid())
+  orderId    String
+  productId  String
+  variantId  String?
+  weightGram Int?
+  quantity   Int
+  unitPrice  Int
+  subtotal   Int
 
-  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  product   Product @relation(fields: [productId], references: [id])
+  order      Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product    Product         @relation(fields: [productId], references: [id])
+  variant    ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
 }
 
 model Payment {
@@ -132,4 +177,16 @@ model OrderStatusHistory {
   createdAt DateTime    @default(now())
 
   order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model StoreSetting {
+  id                 String   @id @default("default")
+  storeName          String   @default("CoffeeTime")
+  storeEmail         String?
+  storePhone         String?
+  storeAddress       String?
+  notifyNewOrder     Boolean  @default(true)
+  notifyLowStock     Boolean  @default(true)
+  notifyWeeklyReport Boolean  @default(false)
+  updatedAt          DateTime @updatedAt
 }

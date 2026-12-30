@@ -39,31 +39,47 @@ async function main() {
   // 2. Seed Produk Kopi Single Origin (sesuai UI CoffeeTime)
   const productCount = await prisma.product.count();
   if (productCount === 0) {
-    await prisma.product.createMany({
-      data: [
-        {
-          name: 'Gayo Arabica',
-          description: 'Gayo, Aceh · Fruity dan floral',
-          price: 85000,
-          stock: 40,
-          imageUrl: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600',
+    const initialProducts = [
+      {
+        name: 'Gayo Arabica',
+        description: 'Gayo, Aceh · Fruity dan floral',
+        price: 85000,
+        stock: 40,
+        imageUrl: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600',
+      },
+      {
+        name: 'Toraja Coffee',
+        description: 'Toraja, Sulawesi Selatan · Earthy dan cokelat',
+        price: 90000,
+        stock: 35,
+        imageUrl: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?w=600',
+      },
+      {
+        name: 'Kintamani Coffee',
+        description: 'Kintamani, Bali · Citrus dan karamel',
+        price: 88000,
+        stock: 30,
+        imageUrl: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=600',
+      },
+    ];
+
+    for (const item of initialProducts) {
+      await prisma.product.create({
+        data: {
+          ...item,
+          variants: {
+            create: [
+              {
+                weightGram: 200,
+                price: item.price,
+                stock: item.stock,
+                isActive: true,
+              },
+            ],
+          },
         },
-        {
-          name: 'Toraja Coffee',
-          description: 'Toraja, Sulawesi Selatan · Earthy dan cokelat',
-          price: 90000,
-          stock: 35,
-          imageUrl: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?w=600',
-        },
-        {
-          name: 'Kintamani Coffee',
-          description: 'Kintamani, Bali · Citrus dan karamel',
-          price: 88000,
-          stock: 30,
-          imageUrl: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=600',
-        },
-      ],
-    });
+      });
+    }
   }
 
   console.log('✅ Seeding selesai:', { admin: admin.email, customer: customer.email });

@@ -9,6 +9,7 @@ const orderRepository = new OrderRepository();
 const orderService = new OrderService(orderRepository);
 const orderController = new OrderController(orderService);
 
+router.get('/shipping-options', orderController.getShippingOptions);
 router.post('/', authenticate, authorizeRoles('CUSTOMER'), orderController.checkout);
 router.get('/my', authenticate, authorizeRoles('CUSTOMER'), orderController.getMyOrders);
 router.get('/', authenticate, authorizeRoles('ADMIN'), orderController.getAllOrders);
