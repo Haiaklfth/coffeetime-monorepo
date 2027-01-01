@@ -25,7 +25,7 @@ export function StarRating({
   const textSize = size === 'sm' ? 'text-[14px]' : 'text-[15px]'
 
   return (
-    <span className={`inline-flex items-center gap-1 font-medium text-primary ${textSize}`}>
+    <span className={`inline-flex items-center gap-1 font-mono font-medium text-primary ${textSize}`}>
       <Star className={`${iconSize} fill-primary text-primary`} />
       <span>{rating.toFixed(1)}</span>
       {showCount && (

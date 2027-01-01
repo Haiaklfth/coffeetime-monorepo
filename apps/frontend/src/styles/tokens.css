@@ -1,51 +1,92 @@
 @theme {
-  /* Typography */
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Type */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.563rem;
+  --text-3xl: 1.953rem;
+  --text-4xl: 2.441rem;
+  --text-5xl: 3.052rem;
+  --text-h1: clamp(2.35rem, 5vw, 4rem);
+  --text-h2: clamp(1.8rem, 3.2vw, 2.75rem);
 
-  /* Colors — Figma CoffeeTime */
+  /* Semantic surfaces and ink */
   --color-bg: #fcfaf7;
-  --color-bg-alt: #faf7f2;
+  --color-bg-alt: #f4f0e9;
   --color-surface: #ffffff;
-  --color-surface-warm: #f6f0e7;
-  --color-surface-warm-strong: #f1e7d9;
+  --color-surface-warm: #f4f0e9;
+  --color-surface-warm-strong: #e9e1d5;
+  --color-surface-canvas: #fcfaf7;
+  --color-surface-subtle: #f4f0e9;
+  --color-surface-elevated: #ffffff;
+  --color-primary: #4b2e1d;
+  --color-primary-hover: #3c2417;
+  --color-primary-deep: #2d1b12;
+  --color-accent: #35543e;
+  --color-accent-hover: #294231;
+  --color-text-primary: #2d211a;
+  --color-text-dark: #241913;
+  --color-text-secondary: #62574e;
+  --color-text-muted: #685e55;
+  --color-border: #ded5c9;
+  --color-border-subtle: #e9e2d9;
+  --color-border-dashed: #b9ad9e;
 
-  --color-primary: #673e27;
-  --color-primary-hover: #603b25;
-  --color-primary-deep: #4e311d;
+  /* Status text colors meet AA on their matching soft backgrounds */
+  --color-success-bg: #e7f2e9;
+  --color-success-text: #245437;
+  --color-warning-bg: #fff0d3;
+  --color-warning-text: #704300;
+  --color-danger-bg: #fae9e7;
+  --color-danger-text: #8a2926;
+  --color-info-bg: #e8eff7;
+  --color-info-text: #254d75;
 
-  --color-text-primary: #302119;
-  --color-text-dark: #261710;
-  --color-text-secondary: #75665b;
-  --color-text-muted: #6e5d4f;
+  /* 4px spacing rhythm: 1 = 4px, 24 = 96px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-13: 52px;
+  --space-14: 56px;
+  --space-15: 60px;
+  --space-16: 64px;
+  --space-17: 68px;
+  --space-18: 72px;
+  --space-19: 76px;
+  --space-20: 80px;
+  --space-21: 84px;
+  --space-22: 88px;
+  --space-23: 92px;
+  --space-24: 96px;
+  --spacing-container: 1280px;
+  --spacing-gutter: clamp(16px, 4vw, 48px);
+  --spacing-navbar: 76px;
+  --spacing-sidebar: 260px;
 
-  --color-border: #e4d8c9;
-  --color-border-subtle: #e6ddd0;
-  --color-border-dashed: #c8b9a6;
-
-  /* Status colors */
-  --color-warning-bg: #fff1d6;
-  --color-warning-text: #80500d;
-  --color-success-bg: #e7f3ea;
-  --color-success-text: #225c33;
-  --color-danger-bg: #fdeaea;
-  --color-danger-text: #8c2626;
-  --color-info-bg: #e8f0fa;
-  --color-info-text: #1f4f85;
-
-  /* Radius */
+  /* Interaction */
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 220ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-pill: 9999px;
-
-  /* Spacing & Layout */
-  --spacing-container: 1440px;
-  --spacing-navbar: 90px;
-  --spacing-sidebar: 260px;
-
-  /* Shadows */
-  --shadow-button: 0 2px 9px rgb(56 39 29 / 0.08);
-  --shadow-button-strong: 0 4px 10px rgb(96 59 37 / 0.18);
+  --shadow-button: 0 2px 9px rgb(45 33 26 / 0.08);
+  --shadow-button-strong: 0 5px 14px rgb(45 33 26 / 0.14);
   --shadow-modal: 0 14px 22px rgb(38 23 13 / 0.24);
 }

@@ -1,0 +1,3 @@
+export function ProductDetailSkeleton() {
+  return <div className="grid gap-8 lg:grid-cols-2" aria-label="Memuat detail produk" aria-busy="true"><div className="skeleton aspect-[4/3] rounded-xl" /><div className="space-y-5"><div className="skeleton h-5 w-32 rounded-full" /><div className="skeleton h-10 w-4/5 rounded" /><div className="skeleton h-5 w-28 rounded" /><div className="skeleton h-8 w-44 rounded" /><div className="skeleton h-16 w-full rounded" /><div className="grid grid-cols-3 gap-2"><div className="skeleton h-16 rounded-lg" /><div className="skeleton h-16 rounded-lg" /><div className="skeleton h-16 rounded-lg" /></div><div className="skeleton h-12 w-full rounded-lg" /></div></div>
+}

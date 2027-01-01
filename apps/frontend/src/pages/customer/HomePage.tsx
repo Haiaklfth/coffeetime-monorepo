@@ -1,10 +1,12 @@
-import { ArrowRight, Coffee, Leaf, Mountain, Package } from 'lucide-react'
+import { ArrowRight, Leaf, PackageCheck, Sprout } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EmptyState } from '../../components/shared/EmptyState'
 import { ErrorState } from '../../components/shared/ErrorState'
+import { LocalImage } from '../../components/shared/LocalImage'
 import { ProductCard } from '../../components/shared/ProductCard'
-import { Button, LoadingSpinner } from '../../components/ui'
+import { ProductGridSkeleton } from '../../components/shared/ProductGridSkeleton'
+import { Button } from '../../components/ui'
 import { productsApi } from '../../features/products/products.api'
 import { getApiErrorMessage } from '../../lib/apiClient'
 import type { Product } from '../../types'
@@ -18,8 +20,7 @@ export function HomePage() {
     setLoading(true)
     setError(null)
     try {
-      const data = await productsApi.getCatalog()
-      setProducts(data.slice(0, 3))
+      setProducts((await productsApi.getCatalog()).slice(0, 3))
     } catch (err) {
       setError(getApiErrorMessage(err, 'Gagal memuat produk unggulan.'))
     } finally {
@@ -27,226 +28,46 @@ export function HomePage() {
     }
   }, [])
 
-  useEffect(() => {
-    void loadProducts()
-  }, [loadProducts])
+  useEffect(() => { void loadProducts() }, [loadProducts])
 
-  return (
-    <div>
-      {/* Hero Section — Figma 01 • Homepage */}
-      <section className="bg-surface-warm">
-        <div className="mx-auto grid max-w-[var(--spacing-container)] items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-[72px] lg:py-[72px]">
-          <div className="flex flex-col items-start gap-6">
-            <p className="text-[13px] font-semibold tracking-[0.12em] text-primary uppercase">
-              Kopi Indonesia, Sepenuh Hati
-            </p>
-            <h1 className="text-4xl leading-[1.18] font-bold text-text-primary sm:text-5xl lg:text-[54px]">
-              Nikmati Biji Kopi Premium dari Nusantara
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
-              Pilihan biji kopi terbaik dengan cita rasa khas Indonesia. Dari
-              petani lokal langsung ke cangkir Anda.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <Link to="/products">
-                <Button size="lg" className="h-[56px] rounded-[10px] px-8">
-                  Belanja Sekarang
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link to="/asal-kopi">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="h-[56px] rounded-[10px] px-8"
-                >
-                  Jelajahi Asal Kopi
-                </Button>
-              </Link>
-            </div>
-            <p className="text-[13px] text-text-secondary">
-              200g per kemasan / Dipanggang dengan penuh perhatian
-            </p>
+  return <div>
+    <section className="overflow-hidden bg-surface-subtle">
+      <div className="page-shell grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-20">
+        <div className="relative z-10 max-w-2xl">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-accent"><Sprout className="h-4 w-4" /> Biji mentah Nusantara · belum disangrai</p>
+          <h1 className="max-w-[13ch] text-[length:var(--text-h1)] font-bold text-text-primary">Kenali asal. Pilih green beans Anda.</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary">Biji kopi pilihan dari kebun Indonesia, disortasi dan dikemas untuk Anda olah sesuai metode seduh sendiri.</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link to="/products"><Button size="lg" className="min-h-12 px-6">Lihat koleksi <ArrowRight className="h-4 w-4" /></Button></Link>
+            <Link to="/asal-kopi" className="inline-flex min-h-12 items-center px-3 text-sm font-semibold text-primary hover:underline">Cerita asal biji</Link>
           </div>
-
-          <div className="relative flex aspect-[657/522] w-full items-center justify-center overflow-hidden rounded-[16px] border border-border bg-gradient-to-br from-primary/15 via-surface-warm-strong to-primary/25 p-8">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-surface/90 text-primary shadow-[var(--shadow-button)]">
-                <Coffee className="h-10 w-10" />
-              </div>
-              <p className="text-xl font-bold text-text-primary">
-                Ritual Kopi Nusantara
-              </p>
-              <p className="max-w-xs text-sm text-text-secondary">
-                Aset fotografi hero dari Figma akan dipasang setelah file gambar
-                disimpan secara lokal.
-              </p>
-            </div>
+          <div className="mt-9 grid max-w-lg grid-cols-3 divide-x divide-border border-y border-border py-4">
+            <div className="pr-3"><p className="font-mono text-lg font-semibold text-primary">3</p><p className="mt-1 text-xs leading-snug text-text-secondary">daerah pilihan</p></div>
+            <div className="px-3"><p className="font-mono text-lg font-semibold text-primary">200–1k</p><p className="mt-1 text-xs leading-snug text-text-secondary">gramasi tersedia</p></div>
+            <div className="pl-3"><p className="font-mono text-lg font-semibold text-primary">Raw</p><p className="mt-1 text-xs leading-snug text-text-secondary">belum disangrai</p></div>
           </div>
         </div>
-      </section>
-
-      {/* Featured Products — Figma 01 • Homepage (max 3 dari API) */}
-      <section className="mx-auto max-w-[var(--spacing-container)] px-4 py-16 sm:px-6 lg:px-[72px] lg:py-[72px]">
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="flex flex-col gap-2">
-            <p className="text-[13px] font-semibold tracking-[0.12em] text-primary uppercase">
-              Pilihan CoffeeTime
-            </p>
-            <h2 className="text-3xl font-bold text-text-primary lg:text-[38px]">
-              Tiga asal. Tiga karakter istimewa.
-            </h2>
-          </div>
-          <Link to="/products">
-            <Button variant="outline" size="lg" className="rounded-[10px]">
-              Lihat Semua Produk
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
+        <div className="relative lg:-mr-10">
+          <LocalImage src="/images/hero-green-beans.jpg" alt="Biji kopi mentah Nusantara" title="Green beans Nusantara" description="Foto biji kopi mentah pilihan dari Nusantara." className="aspect-[1.08/1] w-full rounded-[20px] sm:aspect-[1.25/1] lg:aspect-[0.94/1]" />
+          <div className="absolute -bottom-3 left-3 max-w-[230px] rounded-xl border border-border bg-surface-elevated p-4 shadow-[var(--shadow-button-strong)] sm:bottom-6 sm:-left-8"><p className="text-xs font-semibold text-accent">Dari kebun ke rumah</p><p className="mt-1 text-sm font-medium text-text-primary">Disortasi rapi, dikemas aman.</p></div>
         </div>
+      </div>
+    </section>
 
-        {loading ? (
-          <LoadingSpinner label="Memuat produk unggulan..." />
-        ) : error ? (
-          <ErrorState message={error} onRetry={loadProducts} />
-        ) : products.length === 0 ? (
-          <EmptyState
-            icon={<Coffee className="h-7 w-7" />}
-            title="Belum Ada Produk Tersedia"
-            description="Saat ini belum ada produk aktif di katalog. Silakan kembali lagi nanti."
-          />
-        ) : (
-          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        )}
-      </section>
+    <section className="page-shell py-14 sm:py-18 lg:py-20">
+      <div className="mb-7 flex items-end justify-between gap-5 border-b border-border pb-5"><div><h2 className="text-[length:var(--text-h2)] font-bold text-text-primary">Biji pilihan minggu ini</h2><p className="mt-2 text-sm text-text-secondary">Lihat karakter dan pilihan gramasi tiap asal.</p></div><Link to="/products" className="hidden min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-primary hover:underline sm:inline-flex">Semua produk <ArrowRight className="h-4 w-4" /></Link></div>
+      {loading ? <ProductGridSkeleton /> : error ? <ErrorState message={error} onRetry={loadProducts} /> : products.length === 0 ? <EmptyState title="Belum ada biji aktif" description="Koleksi green beans akan tampil di sini." /> : <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
+    </section>
 
-      {/* Asal Kopi • Dari kebun ke cangkir — Figma 01 • Homepage (107:174) */}
-      <section className="bg-surface-warm">
-        <div className="mx-auto grid max-w-[var(--spacing-container)] items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-[63px] lg:px-[72px] lg:py-[72px]">
-          <div className="flex aspect-[616.5/382.5] w-full items-center justify-center overflow-hidden rounded-[16px] border border-border bg-gradient-to-br from-primary/15 via-surface-warm-strong to-primary/25 p-8">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface/90 text-primary shadow-[var(--shadow-button)]">
-                <Mountain className="h-8 w-8" />
-              </div>
-              <p className="text-lg font-bold text-text-primary">
-                Perkebunan Kopi Indonesia
-              </p>
-              <p className="max-w-xs text-sm text-text-secondary">
-                Aset fotografi perkebunan kopi dari Figma belum tersedia secara
-                lokal.
-              </p>
-            </div>
-          </div>
+    <section className="border-y border-border bg-surface-elevated">
+      <div className="page-shell grid gap-8 py-14 sm:py-18 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16 lg:py-20">
+        <div className="relative"><LocalImage src="/images/perkebunan-kopi-indonesia.jpg" alt="Kebun kopi di dataran tinggi Indonesia" title="Perkebunan Kopi Indonesia" description="Foto kebun kopi di dataran tinggi Indonesia." className="aspect-[1.5/1] w-full" /><p className="mt-3 text-xs text-text-muted">Kebun kecil, kondisi tumbuh yang khas, dan proses pascapanen setempat.</p></div>
+        <div className="lg:py-8"><h2 className="max-w-[14ch] text-[length:var(--text-h2)] font-bold text-text-primary">Setiap daerah meninggalkan jejak pada bijinya.</h2><p className="mt-5 max-w-lg leading-relaxed text-text-secondary">Gayo, Toraja, dan Kintamani punya ketinggian serta proses yang berbeda. Mulai dari informasi itu untuk menemukan green beans yang ingin Anda olah.</p><Link to="/asal-kopi" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline">Jelajahi catatan asal <ArrowRight className="h-4 w-4" /></Link></div>
+      </div>
+    </section>
 
-          <div className="flex flex-col items-start gap-[22px]">
-            <p className="text-[13.5px] font-semibold tracking-[0.06em] text-primary uppercase">
-              Berakar di Nusantara
-            </p>
-            <h2 className="text-3xl leading-[1.3] font-bold text-text-primary lg:text-[38px]">
-              Setiap daerah, cerita yang berbeda.
-            </h2>
-            <p className="max-w-[585px] text-base leading-[1.45] text-text-secondary sm:text-[18px]">
-              Dari dataran tinggi Gayo, pegunungan Toraja, hingga tanah vulkanik
-              Kintamani. Kenali tanah dan tradisi di balik setiap rasa.
-            </p>
-            <Link to="/asal-kopi">
-              <Button
-                size="lg"
-                className="h-[56px] min-w-[247px] rounded-[10px] px-8"
-              >
-                Jelajahi Asal Kopi
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Tentang Kami • Dibuat dengan perhatian — Figma 01 • Homepage (107:182) */}
-      <section className="bg-bg">
-        <div className="mx-auto grid max-w-[var(--spacing-container)] items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-[63px] lg:px-[72px] lg:py-[72px]">
-          <div className="flex flex-col items-start gap-[22px]">
-            <p className="text-[13.5px] font-semibold tracking-[0.06em] text-primary uppercase">
-              Tentang CoffeeTime
-            </p>
-            <h2 className="text-3xl leading-[1.3] font-bold text-text-primary lg:text-[38px]">
-              Kopi yang baik dimulai dari kepedulian.
-            </h2>
-            <p className="max-w-[585px] text-base leading-[1.45] text-text-secondary sm:text-[18px]">
-              Kami merayakan kopi Indonesia melalui biji pilihan dan perhatian
-              pada setiap proses. Untuk ritual sederhana yang terasa lebih
-              berarti.
-            </p>
-            <Link to="/tentang-kami">
-              <Button
-                variant="outline"
-                size="lg"
-                className="h-[56px] min-w-[247px] rounded-[10px] px-8"
-              >
-                Kenali CoffeeTime
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
-
-          <div className="flex aspect-[616.5/382.5] w-full items-center justify-center overflow-hidden rounded-[16px] border border-border bg-gradient-to-br from-surface-warm via-surface-warm-strong to-primary/20 p-8">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface/90 text-primary shadow-[var(--shadow-button)]">
-                <Coffee className="h-8 w-8" />
-              </div>
-              <p className="text-lg font-bold text-text-primary">
-                Barista Menyeduh Kopi
-              </p>
-              <p className="max-w-xs text-sm text-text-secondary">
-                Aset fotografi barista dari Figma belum tersedia secara lokal.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Values / Story strip */}
-      <section className="border-t border-border bg-surface">
-        <div className="mx-auto grid max-w-[var(--spacing-container)] gap-6 px-4 py-14 sm:grid-cols-3 sm:px-6 lg:px-[72px]">
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-surface-warm text-primary">
-              <Leaf className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-text-primary">Biji Pilihan Lokal</h3>
-              <p className="mt-1 text-sm text-text-secondary">
-                Dikurasi langsung dari petani kopi berbagai daerah di Nusantara.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-surface-warm text-primary">
-              <Coffee className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-text-primary">Sangrai Terjaga</h3>
-              <p className="mt-1 text-sm text-text-secondary">
-                Dipanggang dengan perhatian untuk mempertahankan aroma dan cita rasa.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-surface-warm text-primary">
-              <Package className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-text-primary">Pengiriman Aman</h3>
-              <p className="mt-1 text-sm text-text-secondary">
-                Dikemas rapat agar kesegaran kopi tetap terjaga hingga sampai di rumah.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  )
+    <section className="page-shell py-14 sm:py-18 lg:py-20">
+      <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14"><div><h2 className="max-w-[14ch] text-[length:var(--text-h2)] font-bold text-text-primary">Biji mentah, pilihan ada di tangan Anda.</h2><p className="mt-4 max-w-lg leading-relaxed text-text-secondary">Kami menjaga proses sortasi dan pengemasan. Anda menentukan profil sangrai dan cara seduhnya.</p><div className="mt-7 space-y-4"><p className="flex items-center gap-3 text-sm text-text-primary"><Leaf className="h-5 w-5 text-accent" />Sortasi untuk mutu dan karakter asal</p><p className="flex items-center gap-3 text-sm text-text-primary"><PackageCheck className="h-5 w-5 text-accent" />Kemasan aman selama pengiriman</p></div></div><LocalImage src="/images/sortasi-pengemasan-biji.jpg" alt="Sortasi dan pengemasan biji kopi mentah" title="Sortasi biji pilihan" description="Foto proses sortasi atau pengemasan green beans." className="aspect-[1.55/1] w-full" /></div>
+    </section>
+  </div>
 }

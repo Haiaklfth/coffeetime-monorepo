@@ -268,7 +268,7 @@ export function CheckoutPage() {
       Math.max(0, createdOrder.totalAmount - (createdOrder.shippingCost ?? 0))
 
     return (
-      <div className="mx-auto max-w-[var(--spacing-container)] px-4 py-10 sm:px-6 lg:px-[72px] lg:py-14">
+      <div className="page-shell pb-14 pt-10 sm:py-14">
         <div className="mb-6">
           <p className="text-xs font-semibold text-text-muted">
             Checkout / Konfirmasi
@@ -288,7 +288,7 @@ export function CheckoutPage() {
               <h2 className="text-2xl font-bold text-text-primary">
                 Pesanan Berhasil Dibuat!
               </h2>
-              <p className="text-sm font-semibold text-primary">
+              <p className="font-mono text-sm font-semibold text-primary">
                 Nomor Pesanan: {createdOrder.orderNumber}
               </p>
               <div className="mt-1 flex flex-wrap gap-2">
@@ -324,7 +324,7 @@ export function CheckoutPage() {
                     <div>
                       <p className="text-xs text-text-muted">Total pembayaran</p>
                       <p className="text-xl font-bold text-primary-deep">
-                        {formatRupiah(createdOrder.totalAmount)}
+                        <span className="font-mono">{formatRupiah(createdOrder.totalAmount)}</span>
                       </p>
                     </div>
                     <button
@@ -332,7 +332,7 @@ export function CheckoutPage() {
                       onClick={() =>
                         void handleCopy('amount', String(createdOrder.totalAmount))
                       }
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-border-subtle bg-surface px-2.5 py-1.5 text-xs font-semibold text-primary-deep hover:bg-surface-warm"
+                      className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-[7px] border border-border-subtle bg-surface px-3 text-xs font-semibold text-primary-deep hover:bg-surface-warm"
                     >
                       {copiedKey === 'amount' ? (
                         <Check className="h-3.5 w-3.5" />
@@ -453,11 +453,11 @@ export function CheckoutPage() {
                       {item.product?.name ?? 'Produk'}
                       {item.weightGram ? ` (${item.weightGram}g)` : ''}
                     </p>
-                    <p className="text-xs text-text-secondary">
+                    <p className="font-mono text-xs text-text-secondary">
                       {item.quantity} × {formatRupiah(item.unitPrice)}
                     </p>
                   </div>
-                  <p className="font-semibold text-text-primary">
+                  <p className="font-mono text-sm font-semibold text-text-primary">
                     {formatRupiah(item.subtotal)}
                   </p>
                 </div>
@@ -467,7 +467,7 @@ export function CheckoutPage() {
             <div className="flex flex-col gap-2 border-t border-border pt-3 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-text-secondary">Subtotal Produk</span>
-                <span className="font-semibold text-text-primary">
+                <span className="font-mono font-semibold text-text-primary">
                   {formatRupiah(orderItemsSubtotal)}
                 </span>
               </div>
@@ -478,7 +478,7 @@ export function CheckoutPage() {
                     ? ` (${createdOrder.shippingCourier})`
                     : ''}
                 </span>
-                <span className="font-semibold text-text-primary">
+                <span className="font-mono font-semibold text-text-primary">
                   {formatRupiah(createdOrder.shippingCost ?? 0)}
                 </span>
               </div>
@@ -488,7 +488,7 @@ export function CheckoutPage() {
               <span className="text-sm font-semibold text-text-primary">
                 Total Pembayaran
               </span>
-              <span className="text-lg font-bold text-primary-deep">
+              <span className="font-mono text-lg font-bold text-primary-deep">
                 {formatRupiah(createdOrder.totalAmount)}
               </span>
             </div>
@@ -500,7 +500,7 @@ export function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16">
+        <div className="page-shell max-w-2xl py-16">
         <EmptyState
           title="Tidak Ada Item untuk Checkout"
           description="Tambahkan produk ke keranjang terlebih dahulu sebelum melakukan checkout."
@@ -522,9 +522,9 @@ export function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[var(--spacing-container)] px-4 py-10 sm:px-6 lg:px-[72px] lg:py-12">
+    <div className={`page-shell ${step === 4 ? 'pb-40' : 'pb-14'} pt-10 sm:py-12`}>
       <div className="mb-6 flex flex-col gap-5">
-        <h1 className="text-3xl font-bold text-text-primary sm:text-4xl">
+        <h1 className="text-[length:var(--text-h1)] font-bold text-text-primary">
           {pageTitles[step]}
         </h1>
         <CheckoutStepper
@@ -725,7 +725,7 @@ export function CheckoutPage() {
                       isSelected ? 'text-primary' : 'text-text-primary'
                     }`}
                   >
-                    {formatRupiah(option.cost)}
+                    <span className="font-mono">{formatRupiah(option.cost)}</span>
                   </p>
                 </label>
               )
@@ -807,7 +807,7 @@ export function CheckoutPage() {
               Total sementara (termasuk ongkir {selectedShipping?.courier})
             </span>
             <span className="text-lg font-bold text-primary">
-              {formatRupiah(grandTotal)}
+              <span className="font-mono">{formatRupiah(grandTotal)}</span>
             </span>
           </Card>
 
@@ -948,11 +948,11 @@ export function CheckoutPage() {
                       <p className="font-bold text-text-primary">
                         {product.name}
                       </p>
-                      <p className="text-xs text-text-secondary">
+                      <p className="font-mono text-xs text-text-secondary">
                         {quantity} kemasan · {variant.weightGram}g ·{' '}
                         {formatRupiah(variant.price)}
                       </p>
-                      <p className="mt-1 text-sm font-semibold text-primary">
+                      <p className="mt-1 font-mono text-sm font-semibold text-primary">
                         {formatRupiah(variant.price * quantity)}
                       </p>
                     </div>
@@ -963,7 +963,7 @@ export function CheckoutPage() {
               <div className="flex flex-col gap-2.5 border-t border-border pt-4 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-text-secondary">Subtotal</span>
-                  <span className="font-semibold text-text-primary">
+                  <span className="font-mono font-semibold text-text-primary">
                     {formatRupiah(subtotal)}
                   </span>
                 </div>
@@ -971,7 +971,7 @@ export function CheckoutPage() {
                   <span className="text-text-secondary">
                     Ongkir ({selectedShipping?.courier ?? '-'})
                   </span>
-                  <span className="font-semibold text-text-primary">
+                  <span className="font-mono font-semibold text-text-primary">
                     {formatRupiah(shippingCost)}
                   </span>
                 </div>
@@ -981,7 +981,7 @@ export function CheckoutPage() {
                 <span className="text-base font-bold text-text-primary">
                   Total
                 </span>
-                <span className="text-2xl font-bold text-primary">
+                <span className="font-mono text-2xl font-bold text-primary">
                   {formatRupiah(grandTotal)}
                 </span>
               </div>
@@ -997,7 +997,7 @@ export function CheckoutPage() {
                 fullWidth
                 disabled={submitting}
                 onClick={handleCreateOrder}
-                className="h-[54px] rounded-[12px]"
+                className="hidden h-[54px] rounded-[12px] md:inline-flex"
               >
                 {submitting ? 'Membuat Pesanan...' : 'Buat Pesanan'}
                 {!submitting && <ArrowRight className="h-4 w-4" />}
@@ -1017,6 +1017,8 @@ export function CheckoutPage() {
           </div>
         </div>
       )}
+
+      {step === 4 && <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-surface-elevated/95 px-4 py-3 shadow-[0_-5px_20px_rgb(45_33_26/0.08)] backdrop-blur md:hidden"><div className="mx-auto flex max-w-xl items-center gap-3"><div className="min-w-0 flex-1"><p className="text-xs text-text-secondary">Total pesanan</p><p className="truncate font-mono text-base font-semibold text-primary">{formatRupiah(grandTotal)}</p></div><Button size="md" disabled={submitting} onClick={handleCreateOrder} className="min-h-11 min-w-[154px] px-3">{submitting ? 'Memproses…' : 'Buat Pesanan'}</Button></div></div>}
     </div>
   )
 }

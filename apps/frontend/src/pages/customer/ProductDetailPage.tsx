@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ErrorState } from '../../components/shared/ErrorState'
 import { StarRating } from '../../components/shared/StarRating'
-import { Badge, Button, Card, LoadingSpinner } from '../../components/ui'
+import { ProductDetailSkeleton } from '../../components/shared/ProductDetailSkeleton'
+import { Badge, Button, Card } from '../../components/ui'
 import { useAuth } from '../../features/auth/AuthContext'
 import { useCart } from '../../features/cart/CartContext'
 import { productsApi } from '../../features/products/products.api'
@@ -12,9 +13,9 @@ import { formatDateID, formatRupiah } from '../../lib/formatters'
 import type { Product, ProductReviewsResponse, ProductVariant } from '../../types'
 
 const brewSteps = [
-  { step: '01 / Siapkan', detail: '15g kopi · 250ml air' },
-  { step: '02 / Seduh', detail: 'Gunakan air hangat 90–94°C' },
-  { step: '03 / Nikmati', detail: 'Sesuaikan gilingan dengan alat seduh' },
+  { step: '01 / Simpan', detail: 'Jaga green beans tetap kering dan tertutup.' },
+  { step: '02 / Sangrai', detail: 'Atur profil sangrai sesuai tujuan Anda.' },
+  { step: '03 / Olah', detail: 'Giling biji setelah disangrai, sebelum diseduh.' },
 ]
 
 export function ProductDetailPage() {
@@ -126,8 +127,8 @@ export function ProductDetailPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[var(--spacing-container)] px-4 py-16 lg:px-[72px]">
-        <LoadingSpinner label="Memuat detail produk..." />
+      <div className="page-shell py-12 sm:py-16">
+        <ProductDetailSkeleton />
       </div>
     )
   }
@@ -160,7 +161,7 @@ export function ProductDetailPage() {
     selectedVariant.stock > 0
 
   return (
-    <div className="mx-auto max-w-[var(--spacing-container)] px-4 py-10 sm:px-6 lg:px-[72px] lg:py-14">
+    <div className="page-shell pb-40 pt-8 sm:py-10 md:pb-14 lg:py-14">
       <Link
         to="/products"
         className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary-hover transition-colors hover:text-primary"
@@ -169,7 +170,7 @@ export function ProductDetailPage() {
         Kembali ke Katalog Produk
       </Link>
 
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+      <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div className="overflow-hidden rounded-[16px] border border-border bg-surface-warm">
           {product.imageUrl && !imgError ? (
             <img
@@ -204,7 +205,7 @@ export function ProductDetailPage() {
             {!product.isActive && <Badge variant="default">Diarsipkan</Badge>}
           </div>
 
-          <h1 className="text-3xl font-bold text-text-primary sm:text-4xl">
+          <h1 className="text-[length:var(--text-h1)] font-bold text-text-primary">
             {product.name}
           </h1>
 
@@ -215,7 +216,7 @@ export function ProductDetailPage() {
             size="md"
           />
 
-          <p className="text-3xl font-bold text-primary">
+          <p className="font-mono text-2xl font-semibold text-primary">
             {!selectedVariant && variants.length > 1
               ? `Mulai ${formatRupiah(displayPrice)}`
               : formatRupiah(displayPrice)}
@@ -246,19 +247,19 @@ export function ProductDetailPage() {
                       type="button"
                       disabled={disabled}
                       onClick={() => handleSelectVariant(variant)}
-                      className={`flex min-w-[116px] cursor-pointer flex-col items-center rounded-[10px] border px-4 py-2.5 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                      className={`flex min-h-14 min-w-[116px] cursor-pointer flex-col items-center justify-center rounded-[10px] border px-4 py-2.5 text-center transition-colors duration-[var(--duration-fast)] disabled:cursor-not-allowed disabled:opacity-45 ${
                         isSelected
                           ? 'border-primary bg-surface-warm text-primary ring-1 ring-primary'
                           : 'border-border bg-surface text-text-primary hover:border-primary/60 hover:bg-bg-alt'
                       }`}
                     >
-                      <span className="text-sm font-bold">
+                      <span className="font-mono text-sm font-semibold">
                         {variant.weightGram}g
                       </span>
-                      <span className="text-xs text-text-secondary">
+                      <span className="font-mono text-xs text-text-secondary">
                         {formatRupiah(variant.price)}
                       </span>
-                      <span className="mt-0.5 text-[11px] text-text-muted">
+                      <span className="mt-0.5 text-xs text-text-muted">
                         {disabled ? 'Habis' : `Stok: ${variant.stock}`}
                       </span>
                     </button>
@@ -306,7 +307,7 @@ export function ProductDetailPage() {
                 size="lg"
                 disabled={!canAdd}
                 onClick={handleAddToCart}
-                className="flex-1 rounded-[10px] sm:min-w-[240px] sm:flex-none"
+                className="hidden min-h-12 flex-1 rounded-[10px] sm:min-w-[240px] sm:flex-none md:inline-flex"
               >
                 {!product.isActive || !hasAvailableVariant ? (
                   'Stok Habis'
@@ -326,14 +327,14 @@ export function ProductDetailPage() {
               </Button>
             </div>
             <p className="mt-3 text-xs text-text-secondary">
-              Dikemas dengan perhatian / Siap menemani ritual kopi Anda
+              Biji mentah, belum disangrai. Disortasi dan dikemas aman.
             </p>
           </div>
         </div>
       </div>
 
       {/* Panduan Seduh */}
-      <div className="mt-14 grid gap-4 sm:grid-cols-3">
+      <div className="mt-14 grid gap-4 border-t border-border pt-8 sm:grid-cols-3">
         {brewSteps.map((item) => (
           <Card key={item.step} className="bg-surface-warm/60 p-5">
             <p className="text-sm font-semibold text-primary">{item.step}</p>
@@ -378,7 +379,7 @@ export function ProductDetailPage() {
                       type="button"
                       onClick={() => setReviewRating(star)}
                       aria-label={`Beri ${star} bintang`}
-                      className="cursor-pointer rounded p-1 transition-transform hover:scale-110"
+                      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded p-1 transition-transform hover:scale-105 active:scale-[0.98]"
                     >
                       <Star
                         className={`h-7 w-7 ${
@@ -484,6 +485,11 @@ export function ProductDetailPage() {
           </div>
         )}
       </section>
+
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-surface-elevated/95 px-4 py-3 shadow-[0_-5px_20px_rgb(45_33_26/0.08)] backdrop-blur md:hidden">
+        <div className="mx-auto flex max-w-xl items-center gap-3"><div className="min-w-0 flex-1"><p className="text-xs text-text-secondary">{selectedVariant ? `${selectedVariant.weightGram}g · ${selectedVariant.stock} tersedia` : 'Pilih gramasi'}</p><p className="truncate font-mono text-base font-semibold text-primary">{formatRupiah(displayPrice)}</p></div><Button size="md" disabled={!canAdd} onClick={handleAddToCart} className="min-h-11 min-w-[154px] px-4">{!product.isActive || !hasAvailableVariant ? 'Stok Habis' : added ? <><Check className="h-4 w-4" /> Ditambahkan</> : <>Tambah <Plus className="h-4 w-4" /></>}</Button></div>
+      </div>
+      {added && <div role="status" aria-live="polite" className="fixed inset-x-4 bottom-[calc(8.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-xl border border-success-text/20 bg-success-bg px-4 py-3 text-center text-sm font-semibold text-success-text shadow-[var(--shadow-button-strong)] md:hidden">✓ Green beans ditambahkan ke keranjang</div>}
     </div>
   )
 }

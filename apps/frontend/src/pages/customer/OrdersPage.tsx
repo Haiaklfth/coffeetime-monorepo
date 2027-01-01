@@ -7,7 +7,7 @@ import {
   OrderStatusBadge,
   PaymentStatusBadge,
 } from '../../components/shared/StatusBadge'
-import { Button, Card, LoadingSpinner } from '../../components/ui'
+import { Button, Card } from '../../components/ui'
 import { ordersApi } from '../../features/orders/orders.api'
 import { getApiErrorMessage } from '../../lib/apiClient'
 import { formatDateID, formatRupiah } from '../../lib/formatters'
@@ -63,12 +63,9 @@ export function OrdersPage() {
   }, [orders])
 
   return (
-    <div className="mx-auto max-w-[var(--spacing-container)] px-4 py-10 sm:px-6 lg:px-[72px] lg:py-14">
+    <div className="page-shell py-10 sm:py-14">
       <div className="mb-8 flex flex-col gap-1.5">
-        <p className="text-[13px] font-semibold tracking-[0.12em] text-primary uppercase">
-          Akun Pelanggan
-        </p>
-        <h1 className="text-3xl font-bold text-text-primary sm:text-4xl">
+        <h1 className="text-[length:var(--text-h1)] font-bold text-text-primary">
           Riwayat Pesanan
         </h1>
         <p className="text-text-secondary">
@@ -94,7 +91,7 @@ export function OrdersPage() {
             >
               <span>{tab.label}</span>
               <span
-                className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${
+                className={`rounded-full px-1.5 py-0.5 font-mono text-xs font-semibold ${
                   isActive
                     ? 'bg-white/20 text-white'
                     : 'bg-surface-warm text-primary'
@@ -108,7 +105,7 @@ export function OrdersPage() {
       </div>
 
       {loading ? (
-        <LoadingSpinner label="Memuat riwayat pesanan..." />
+        <div className="space-y-4" aria-label="Memuat riwayat pesanan" aria-busy="true">{[0, 1, 2].map((row) => <div key={row} className="rounded-xl border border-border-subtle bg-surface-elevated p-5"><div className="flex flex-wrap items-center justify-between gap-4"><div className="space-y-2"><div className="skeleton h-4 w-32 rounded" /><div className="skeleton h-5 w-48 rounded" /></div><div className="skeleton h-8 w-24 rounded-full" /></div><div className="mt-5 grid grid-cols-3 gap-3 border-t border-border-subtle pt-4"><div className="skeleton h-4 w-20 rounded" /><div className="skeleton h-4 w-24 rounded" /><div className="skeleton h-4 w-28 rounded" /></div></div>)}</div>
       ) : error ? (
         <ErrorState message={error} onRetry={loadOrders} />
       ) : filteredOrders.length === 0 ? (
@@ -155,7 +152,7 @@ export function OrdersPage() {
                     <p className="text-sm font-bold text-text-primary">
                       {order.orderNumber}
                     </p>
-                    <p className="text-xs text-text-secondary">
+                    <p className="font-mono text-xs text-text-secondary">
                       {formatDateID(order.createdAt)}
                     </p>
                   </div>
@@ -177,7 +174,7 @@ export function OrdersPage() {
                     </p>
                     <p className="text-xs text-text-secondary">
                       Total pembayaran:{' '}
-                      <span className="text-sm font-bold text-primary">
+                      <span className="font-mono text-sm font-bold text-primary">
                         {formatRupiah(order.totalAmount)}
                       </span>
                     </p>

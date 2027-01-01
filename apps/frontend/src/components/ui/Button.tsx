@@ -24,7 +24,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3.5 text-sm rounded-[var(--radius-sm)]',
+  sm: 'min-h-11 min-w-11 px-3.5 text-sm rounded-[var(--radius-sm)]',
   md: 'h-11 px-5 text-[15px] rounded-[var(--radius-md)]',
   lg: 'h-[52px] px-6 text-[16px] rounded-[var(--radius-md)]',
 }
@@ -41,7 +41,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex cursor-pointer items-center justify-center gap-2 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--duration-normal)] ease-[var(--ease-standard)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:active:scale-100 ${variantClasses[variant]} ${sizeClasses[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...props}
     >
       {children}

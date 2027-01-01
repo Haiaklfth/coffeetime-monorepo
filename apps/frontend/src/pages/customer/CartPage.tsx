@@ -24,13 +24,13 @@ export function CartPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[var(--spacing-container)] px-4 py-12 sm:px-6 lg:px-[72px] lg:py-16">
+    <div className="page-shell pb-40 pt-10 sm:pb-16 sm:pt-12 lg:py-16">
       <div className="mb-8 flex flex-col gap-1.5">
         <h1 className="text-3xl font-bold text-text-primary sm:text-4xl">
           Keranjang Belanja
         </h1>
         <p className="text-text-secondary">
-          Pilihan kopi Anda, siap untuk dinikmati.
+          Green beans pilihan Anda, siap diproses sesuai cara sendiri.
         </p>
       </div>
 
@@ -78,28 +78,28 @@ export function CartPage() {
                   >
                     {product.name}
                   </Link>
-                  <p className="text-xs font-semibold text-text-secondary">
+                  <p className="font-mono text-[13px] font-semibold text-text-secondary">
                     Gramasi: {variant.weightGram}g
                   </p>
-                  <p className="text-sm font-medium text-primary">
+                  <p className="font-mono text-sm font-medium text-primary">
                     {formatRupiah(variant.price)} / kemasan
                   </p>
-                  <p className="text-xs text-text-secondary">
+                  <p className="font-mono text-xs text-text-secondary">
                     Stok tersedia: {variant.stock}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  <div className="inline-flex h-10 items-center rounded-[8px] border border-border bg-bg">
+                  <div className="inline-flex h-11 items-center rounded-[8px] border border-border bg-bg">
                     <button
                       type="button"
                       onClick={() => updateQuantity(key, quantity - 1)}
                       aria-label={`Kurangi ${product.name} ${variant.weightGram}g`}
-                      className="flex h-full w-9 cursor-pointer items-center justify-center text-text-primary hover:bg-surface-warm"
+                      className="flex h-full w-11 cursor-pointer items-center justify-center text-text-primary hover:bg-surface-warm"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
-                    <span className="w-9 text-center text-sm font-semibold">
+                    <span className="w-9 text-center font-mono text-sm font-semibold">
                       {quantity}
                     </span>
                     <button
@@ -107,13 +107,13 @@ export function CartPage() {
                       disabled={quantity >= variant.stock}
                       onClick={() => updateQuantity(key, quantity + 1)}
                       aria-label={`Tambah ${product.name} ${variant.weightGram}g`}
-                      className="flex h-full w-9 cursor-pointer items-center justify-center text-text-primary hover:bg-surface-warm disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-full w-11 cursor-pointer items-center justify-center text-text-primary hover:bg-surface-warm disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
                   </div>
 
-                  <p className="min-w-[96px] text-right text-sm font-semibold text-text-primary">
+                  <p className="min-w-[96px] text-right font-mono text-sm font-semibold text-text-primary">
                     {formatRupiah(variant.price * quantity)}
                   </p>
 
@@ -121,7 +121,7 @@ export function CartPage() {
                     type="button"
                     onClick={() => removeItem(key)}
                     aria-label={`Hapus ${product.name} ${variant.weightGram}g`}
-                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[8px] text-text-secondary hover:bg-danger-bg hover:text-danger-text"
+                    className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[8px] text-text-secondary hover:bg-danger-bg hover:text-danger-text"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -148,13 +148,13 @@ export function CartPage() {
             <div className="flex flex-col gap-3 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-text-secondary">Subtotal</span>
-                <span className="font-semibold text-text-primary">
+                <span className="font-mono font-semibold text-text-primary">
                   {formatRupiah(subtotal)}
                 </span>
               </div>
               <div className="border-t border-border pt-3 flex items-center justify-between">
                 <span className="font-semibold text-text-primary">Total</span>
-                <span className="text-xl font-bold text-primary">
+                <span className="font-mono text-xl font-bold text-primary">
                   {formatRupiah(subtotal)}
                 </span>
               </div>
@@ -170,7 +170,7 @@ export function CartPage() {
               size="lg"
               fullWidth
               onClick={handleProceedCheckout}
-              className="rounded-[10px]"
+              className="hidden rounded-[10px] md:inline-flex"
             >
               Lanjut Checkout
               <ArrowRight className="h-4 w-4" />
@@ -184,6 +184,8 @@ export function CartPage() {
           </Card>
         </div>
       )}
+
+      {items.length > 0 && <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-surface-elevated/95 px-4 py-3 shadow-[0_-5px_20px_rgb(45_33_26/0.08)] backdrop-blur md:hidden"><div className="mx-auto flex max-w-xl items-center gap-3"><div className="min-w-0 flex-1"><p className="text-xs text-text-secondary">Total sementara</p><p className="truncate font-mono text-base font-semibold text-primary">{formatRupiah(subtotal)}</p></div><Button size="md" onClick={handleProceedCheckout} className="min-h-11 min-w-[148px] px-4">Checkout <ArrowRight className="h-4 w-4" /></Button></div></div>}
     </div>
   )
 }

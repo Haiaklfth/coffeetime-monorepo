@@ -1,4 +1,4 @@
-import { LogOut, Menu, ShoppingCart, X } from 'lucide-react'
+import { Camera, Coffee, House, LogOut, Mail, MapPin, Menu, ShoppingCart, Sprout, UserRound, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../features/auth/AuthContext'
@@ -28,9 +28,9 @@ export function CustomerLayout() {
   const initial = firstName.charAt(0).toUpperCase() || 'U'
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-text-primary">
+    <div className="flex min-h-screen flex-col bg-surface-canvas text-text-primary">
       <header className="sticky top-0 z-30 border-b border-border bg-surface">
-        <div className="mx-auto flex h-[var(--spacing-navbar)] max-w-[var(--spacing-container)] items-center justify-between gap-4 px-4 sm:px-6 lg:px-[72px]">
+        <div className="page-shell flex h-[var(--spacing-navbar)] items-center justify-between gap-4">
           <Link to="/" className="flex shrink-0 items-center gap-2.5 text-primary">
             <span className="text-[28px] leading-none font-bold" aria-hidden="true">
               ◕
@@ -77,11 +77,7 @@ export function CustomerLayout() {
             >
               <ShoppingCart className="h-4 w-4 sm:hidden" />
               <span className="hidden sm:inline">Keranjang</span>
-              {totalItems > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-white">
-                  {totalItems}
-                </span>
-              )}
+              <span key={totalItems} className="inline-flex h-5 min-w-5 animate-[badge-pop_180ms_var(--ease-standard)] items-center justify-center rounded-full bg-accent px-1.5 text-xs font-semibold text-white tabular-nums" aria-label={`${totalItems} item di keranjang`}>{totalItems}</span>
             </NavLink>
 
             {isAuthenticated && user ? (
@@ -100,7 +96,7 @@ export function CustomerLayout() {
                   onClick={handleLogout}
                   title="Keluar"
                   aria-label="Keluar"
-                  className="inline-flex h-[41px] w-[41px] cursor-pointer items-center justify-center rounded-[var(--radius-lg)] border border-border text-text-secondary transition-colors hover:bg-surface-warm hover:text-primary"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-lg)] border border-border text-text-secondary transition-colors hover:bg-surface-warm hover:text-primary"
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
@@ -117,7 +113,7 @@ export function CustomerLayout() {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Buka menu navigasi"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-border text-text-primary md:hidden"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-border text-text-primary md:hidden"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -179,17 +175,22 @@ export function CustomerLayout() {
         )}
       </header>
 
-      <main className="flex-1">
+      <main className="mobile-safe-space flex-1 md:pb-0">
         <Outlet />
       </main>
 
+      <nav aria-label="Navigasi bawah" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface-elevated/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_20px_rgb(45_33_26/0.08)] backdrop-blur md:hidden">
+        <div className="grid min-h-16 grid-cols-5 items-stretch px-1">
+          {[{ to: '/', label: 'Beranda', icon: House, end: true }, { to: '/products', label: 'Produk', icon: Coffee }, { to: '/asal-kopi', label: 'Asal', icon: Sprout }, { to: '/cart', label: 'Keranjang', icon: ShoppingCart, cart: true }, { to: isAdmin ? '/admin' : isAuthenticated ? '/orders' : '/login', label: isAuthenticated && !isAdmin ? 'Pesanan' : 'Akun', icon: UserRound }].map(({ to, label, icon: Icon, end, cart }) => <NavLink key={label} to={to} end={end} className={({ isActive }) => `relative flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-xs font-medium transition-colors ${isActive ? 'text-accent' : 'text-text-secondary'}`}><span className="relative"><Icon className="h-5 w-5" />{cart && totalItems > 0 && <span key={totalItems} className="absolute -top-2 -right-3 inline-flex min-h-5 min-w-5 animate-[badge-pop_180ms_var(--ease-standard)] items-center justify-center rounded-full bg-accent px-1 text-xs font-bold text-white">{totalItems > 99 ? '99+' : totalItems}</span>}</span>{label}</NavLink>)}
+        </div>
+      </nav>
+
       <footer className="bg-primary text-bg">
-        <div className="mx-auto flex max-w-[var(--spacing-container)] flex-col items-center justify-center gap-2 px-6 py-10 sm:flex-row sm:justify-between lg:px-[72px]">
-          <p className="text-[22px] font-bold">CoffeeTime</p>
-          <p className="text-center text-sm opacity-90">
-            Dari tanah Nusantara, untuk cangkir Anda.
-          </p>
-          <p className="text-xs opacity-80">© 2026 CoffeeTime</p>
+        <div className="page-shell grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div><Link to="/" className="text-[22px] font-bold">CoffeeTime</Link><p className="mt-3 max-w-xs text-sm leading-relaxed opacity-85">Biji kopi mentah pilihan Nusantara, disortasi dan dikemas untuk perjalanan segar dari kebun ke rumah Anda.</p><p className="mt-5 text-xs opacity-75">© 2027 CoffeeTime</p></div>
+          <div><h2 className="font-semibold">Jelajahi</h2><div className="mt-3 flex flex-col gap-2 text-sm opacity-85"><Link to="/products" className="hover:underline">Katalog biji kopi</Link><Link to="/asal-kopi" className="hover:underline">Asal kopi</Link><Link to="/tentang-kami" className="hover:underline">Tentang kami</Link></div></div>
+          <div><h2 className="font-semibold">Hubungi kami</h2><div className="mt-3 flex flex-col gap-3 text-sm opacity-85"><span className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" />Jl. Contoh Nusantara No. 10, Jakarta</span><a href="mailto:halo@coffeetime.example" className="flex items-center gap-2 hover:underline"><Mail className="h-4 w-4" />halo@coffeetime.example</a><span>+62 812-3456-7890</span></div></div>
+          <div><h2 className="font-semibold">Ikuti perjalanan kami</h2><a href="https://instagram.com" target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm opacity-85 hover:underline"><Camera className="h-4 w-4" />Instagram</a></div>
         </div>
       </footer>
     </div>

@@ -45,16 +45,17 @@ export function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-[16px] border border-border bg-surface transition-shadow hover:shadow-md">
+    <>
+    <article className="group flex flex-col overflow-hidden rounded-[16px] bg-surface transition-[transform,box-shadow] duration-[var(--duration-normal)] ease-[var(--ease-standard)] hover:shadow-[var(--shadow-button-strong)]">
       <Link
         to={`/products/${product.id}`}
-        className="relative block h-[260px] w-full overflow-hidden rounded-t-[16px] bg-surface-warm sm:h-[300px]"
+        className="relative block aspect-[4/3] w-full overflow-hidden rounded-t-[16px] bg-surface-warm"
       >
         {product.imageUrl && !imgError ? (
           <img
             src={product.imageUrl}
             alt={product.name}
-            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-[var(--duration-slow)] ease-[var(--ease-standard)] [@media(hover:hover)]:group-hover:scale-[1.035]"
             loading="lazy"
             onError={() => setImgError(true)}
           />
@@ -71,9 +72,10 @@ export function ProductCard({ product }: ProductCardProps) {
             <Badge variant="danger">Stok Habis</Badge>
           </div>
         )}
+        {!outOfStock && <div className="absolute top-3 right-3 flex flex-col items-end gap-2"><Badge variant="primary">{product.description?.split('·')[0]?.trim() || 'Nusantara'}</Badge>{hasMultipleVariants && <Badge variant="default">{activeVariants.length} gramasi</Badge>}{totalStock <= 10 && <Badge variant="warning">Stok menipis</Badge>}</div>}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-6">
+      <div className="flex flex-1 flex-col gap-3 p-6" aria-live="polite">
         <Link
           to={`/products/${product.id}`}
           className="text-[22px] leading-snug font-semibold text-text-primary transition-colors hover:text-primary"
@@ -92,7 +94,7 @@ export function ProductCard({ product }: ProductCardProps) {
         )}
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <p className="text-[20px] font-semibold text-primary">
+          <p className="font-mono text-lg font-semibold text-primary">
             {hasMultipleVariants ? `Mulai ${formatRupiah(minPrice)}` : formatRupiah(minPrice)}
           </p>
           <StarRating
@@ -102,19 +104,19 @@ export function ProductCard({ product }: ProductCardProps) {
           />
         </div>
 
-        <div className="flex items-center justify-between text-xs text-text-secondary">
+        <div className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-[13px] text-text-secondary">
           <span>{weightLabel ?? 'Varian belum diatur'}</span>
-          <span>Stok: {totalStock}</span>
+          <span className={`font-medium ${totalStock <= 10 ? 'text-warning-text' : 'text-success-text'}`}>{outOfStock ? 'Habis' : totalStock <= 10 ? `Menipis · ${totalStock}` : `Stok · ${totalStock}`}</span>
         </div>
 
         {hasMultipleVariants ? (
           <Link to={`/products/${product.id}`} className="mt-1">
             <Button
-              variant="primary"
-              size="lg"
+              variant="outline"
+              size="sm"
               fullWidth
               disabled={outOfStock}
-              className="rounded-[10px]"
+              className="rounded-[10px] hover:bg-primary hover:text-white"
             >
               {outOfStock ? (
                 'Stok Habis'
@@ -128,12 +130,12 @@ export function ProductCard({ product }: ProductCardProps) {
           </Link>
         ) : (
           <Button
-            variant="primary"
-            size="lg"
+            variant={added ? 'secondary' : 'outline'}
+            size="sm"
             fullWidth
             disabled={outOfStock}
             onClick={handleAddSingleVariant}
-            className="mt-1 rounded-[10px]"
+            className="mt-1 min-h-11 rounded-[10px] hover:bg-primary hover:text-white"
           >
             {outOfStock ? (
               'Stok Habis'
@@ -152,5 +154,7 @@ export function ProductCard({ product }: ProductCardProps) {
         )}
       </div>
     </article>
+    {added && <div role="status" aria-live="polite" className="fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-xl border border-success-text/20 bg-success-bg px-4 py-3 text-center text-sm font-semibold text-success-text shadow-[var(--shadow-button-strong)] md:hidden">✓ Ditambahkan ke keranjang</div>}
+    </>
   )
 }
